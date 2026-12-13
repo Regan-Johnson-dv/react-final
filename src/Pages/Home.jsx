@@ -1,7 +1,10 @@
 import axios from "axios";
 import React, { useEffect, useState } from "react";
-import imgNotFound from '../assets/img-missing.png'
+import imgNotFound from "../assets/img-missing.png";
+import { useOutletContext } from "react-router";
 function Home() {
+  const { search } = useOutletContext;
+
   const [movies, setMovies] = useState([]);
 
   function onSort() {}
@@ -38,21 +41,24 @@ function Home() {
         <div className="movies__wrapper">
           <i className="fas fa-spinner loading--spinner"></i>
           <div className="movies-grid" id="moviesGrid">
-            {movies.map((movie) =>
-
-                <div key={movie.imdbID} className="movie-card">
-                <img src={movie.Poster && movie.Poster !== "N/A" ? movie.Poster : imgNotFound} 
-                onError={(event) => {
-                    event.currentTarget.onerror = null
-                    event.currentTarget.src = imgNotFound
-                }}
-                className="movie-card__img" 
+            {movies.map((movie) => (
+              <div key={movie.imdbID} className="movie-card">
+                <img
+                  src={
+                    movie.Poster && movie.Poster !== "N/A"
+                      ? movie.Poster
+                      : imgNotFound
+                  }
+                  onError={(event) => {
+                    event.currentTarget.onerror = null;
+                    event.currentTarget.src = imgNotFound;
+                  }}
+                  className="movie-card__img"
                 />
                 <h2 className="movie-card__title">{movie.Title}</h2>
                 <p className="movie-card__year">{movie.Year}</p>
               </div>
-            )
-            }
+            ))}
           </div>
         </div>
       </main>
