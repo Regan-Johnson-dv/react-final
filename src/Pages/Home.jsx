@@ -7,7 +7,11 @@ function Home() {
 
   const [movies, setMovies] = useState([]);
 
-  function onSort() {}
+  function Sort(filter) {
+    if (filter === "a-z") {
+        setMovies(movies.sort())
+    }
+  }
 
   async function getMovies() {
     const { data } = await axios.get(
@@ -17,12 +21,11 @@ function Home() {
   }
 
   
-
   useEffect(() => {
     getMovies();
   }, [search]);
 
-  console.log(movies);
+  
 
   return (
     <>
@@ -30,8 +33,8 @@ function Home() {
         <div className="controls">
           <p id="resultsInfo" className="resultsInfo"></p>
           <div>
-            <label for="sortSelect">Sort:</label>
-            <select id="sortSelect" onChange={() => onSort("event")}>
+            <label htmlFor="sortSelect">Sort:</label>
+            <select id="sortSelect" onChange={(event) => Sort(event.target.value)}>
               <option value="default">Default</option>
               <option value="a-z">A - Z</option>
               <option value="z-a">Z - A</option>
