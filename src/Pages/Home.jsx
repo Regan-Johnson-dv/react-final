@@ -3,7 +3,7 @@ import React, { useEffect, useState } from "react";
 import imgNotFound from "../assets/img-missing.png";
 import { useOutletContext } from "react-router";
 function Home() {
-  const { search } = useOutletContext;
+  const { search } = useOutletContext();
 
   const [movies, setMovies] = useState([]);
 
@@ -11,14 +11,16 @@ function Home() {
 
   async function getMovies() {
     const { data } = await axios.get(
-      `http://www.omdbapi.com/?i=tt3896198&apikey=f473479b&s=${`spiderman` || "search"}`,
+      `http://www.omdbapi.com/?tt3896198&apikey=f473479b&s=${search || "spiderman"}`,
     );
-    setMovies(data.Search);
+    setMovies(data.Search || []);
   }
+
+  
 
   useEffect(() => {
     getMovies();
-  }, []);
+  }, [search]);
 
   console.log(movies);
 

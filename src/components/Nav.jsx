@@ -1,20 +1,29 @@
+import { useState } from "react";
 import Logo from "../assets/fes-logo.png";
 
 function Nav({ setSearch }) {
-  return (
+
+    const [query, setQuery] = useState('')
+
+    function submitSearch(event) {
+        event.preventDefault()
+        setSearch(query)
+    }
+
+    return (
     <>
       <nav>
-        <div class="logo">
-          <img src={Logo} alt="" class="logo__img" width="50px" />
-          <div class="logo__title">
+        <div className="logo">
+          <img src={Logo} alt="" className="logo__img" width="50px" />
+          <div className="logo__title">
             <span>Simplified</span> Flix
           </div>
         </div>
-        <form class="search-form" id="searchForm">
-          <div class="search-form__group">
+        <form onSubmit={submitSearch}  className="search-form" id="searchForm">
+          <div className="search-form__group">
             <input
-              // onSubmit={Search}
-              class="search-form__input"
+              onChange={(event) => setQuery(event.target.value)}
+              className="search-form__input"
               type="text"
               id="searchInput"
               placeholder="Search movies..."
@@ -22,12 +31,13 @@ function Nav({ setSearch }) {
             />
 
             <button
-              class="search-form__button"
+              className="search-form__button"
               type="submit"
               aria-label="Search"
+              onClick={submitSearch}
             >
               <svg
-                class="search-form__icon"
+                className="search-form__icon"
                 viewBox="0 0 24 24"
                 fill="none"
                 stroke="currentColor"
