@@ -1,6 +1,6 @@
 import Logo from "../assets/fes-logo.png";
 
-function Nav({ onSearch }) {
+function Nav({ setSearch }) {
   return (
     <>
       <nav>

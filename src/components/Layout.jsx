@@ -3,10 +3,10 @@ import Footer from './Footer'
 import { Outlet } from 'react-router'
 import Nav from './Nav'
 
-function Layout({search, onSearch}) {
+function Layout({search, setSearch}) {
   return (
     <>
-    <Nav onSearch={onSearch}/>
+    <Nav setSearch={setSearch}/>
     <Outlet context={{ search }}/>
     <Footer />
     </>
