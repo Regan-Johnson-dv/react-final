@@ -9,7 +9,7 @@ function App() {
   const [search, setSearch] = useState("");
   return (
     <>
-    <main>
+    
       <Router>
         <Routes>
           <Route element={<Layout search={search} setSearch={setSearch} />}>
@@ -18,7 +18,7 @@ function App() {
           </Route>
         </Routes>
       </Router>
-    </main>
+   
     </>
   );
 }

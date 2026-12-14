@@ -5,6 +5,7 @@ import Nav from "./Nav";
 function Layout({ search, setSearch }) {
   return (
     <>
+
       <Nav setSearch={setSearch} />
       <Outlet context={{ search }} />
       <Footer />
