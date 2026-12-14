@@ -1,6 +1,4 @@
-import logo from "./logo.svg";
 import "./index.css";
-import Nav from "./components/Nav";
 import Layout from "./components/Layout";
 import { Route, BrowserRouter as Router, Routes } from "react-router";
 import Home from "./Pages/Home";
