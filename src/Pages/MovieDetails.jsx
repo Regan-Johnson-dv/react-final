@@ -8,22 +8,22 @@ function MovieDetails() {
   const [details, setDetails] = useState([]);
   const [isLoading, setIsLoading] = useState(true);
 
-  async function fetchMovieDetails() {
-    setIsLoading(true);
-
-    try {
-      const { data } = await axios.get(
-        `http://www.omdbapi.com/?tt3896198&apikey=f473479b&i=${id}`,
-      );
-      setDetails([data]);
-    } finally {
-      setIsLoading(false);
-    }
-  }
-
   useEffect(() => {
+    async function fetchMovieDetails() {
+      setIsLoading(true);
+
+      try {
+        const { data } = await axios.get(
+          `http://www.omdbapi.com/?tt3896198&apikey=f473479b&i=${id}`,
+        );
+        setDetails([data]);
+      } finally {
+        setIsLoading(false);
+      }
+    }
+
     fetchMovieDetails();
-  }, []);
+  }, [id]);
   return (
     <div className="movie-details__container">
       <div className="movie-details__back">
@@ -56,7 +56,7 @@ function MovieDetails() {
         details.map((detail) => (
           <div key={id} className="movie-details__content">
             <div className="movie-details__poster--wrapper">
-              <img className="movie-details__poster" src={detail.Poster} />
+              <img className="movie-details__poster" alt={detail.Title} src={detail.Poster} />
               <div className="movie-details__info">
                 <h1 className="movie-details__title">{detail.Title}</h1>
                 <p className="movie-details__year">

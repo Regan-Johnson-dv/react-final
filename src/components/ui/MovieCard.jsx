@@ -1,5 +1,5 @@
 import axios from "axios";
-import React, { useEffect, useState } from "react";
+import React, { useCallback, useEffect, useState } from "react";
 import { Link, useOutletContext } from "react-router";
 
 function MovieCard({ sortBy }) {
@@ -8,7 +8,7 @@ function MovieCard({ sortBy }) {
   const [isLoading, setIsLoading] = useState(true);
   const [failedPosters, setFailedPosters] = useState([]);
 
-  async function getMovies() {
+  const getMovies = useCallback(async () => {
     setIsLoading(true);
 
     try {
@@ -19,11 +19,11 @@ function MovieCard({ sortBy }) {
     } finally {
       setIsLoading(false);
     }
-  }
+  }, [search]);
 
   useEffect(() => {
     getMovies();
-  }, [search]);
+  }, [getMovies]);
 
   function getSortedMovies() {
     const list = [...movies];
