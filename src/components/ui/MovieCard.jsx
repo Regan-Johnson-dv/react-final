@@ -6,12 +6,19 @@ import imgNotFound from "../../assets/img-missing.png";
 function MovieCard({ sortBy }) {
   const { search } = useOutletContext();
   const [movies, setMovies] = useState([]);
+  const [isLoading, setIsLoading] = useState(true);
 
   async function getMovies() {
-    const { data } = await axios.get(
-      `http://www.omdbapi.com/?tt3896198&apikey=f473479b&s=${search || "spiderman"}`,
-    );
-    setMovies(data.Search || []);
+    setIsLoading(true);
+
+    try {
+      const { data } = await axios.get(
+        `http://www.omdbapi.com/?tt3896198&apikey=f473479b&s=${search || "spiderman"}`,
+      );
+      setMovies(data.Search || []);
+    } finally {
+      setIsLoading(false);
+    }
   }
 
   useEffect(() => {
@@ -41,9 +48,20 @@ function MovieCard({ sortBy }) {
 
   return (
     <div className="movies__wrapper">
-      <i className="fas fa-spinner loading--spinner"></i>
-      <div className="movies-grid" id="moviesGrid">
-        {sortedMovies.length === 0 ? (
+      <div className="movies-grid" id="moviesGrid" aria-busy={isLoading}>
+        {isLoading ? (
+          new Array(10).fill(null).map((_, index) => (
+            <div
+              key={index}
+              className="movie-card--skeleton"
+              aria-hidden="true"
+            >
+              <div className="movie-card__img--skeleton"></div>
+              <div className="movie-card__title--skeleton"></div>
+              <div className="movie-card__year--skeleton"></div>
+            </div>
+          ))
+        ) : sortedMovies.length === 0 ? (
           <div className="no-results">
             <h2 className="no-results__title">
               No matches found
