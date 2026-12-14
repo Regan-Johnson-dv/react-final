@@ -1,11 +1,12 @@
 import React, { useState } from "react";
 import MovieCard from "../components/ui/MovieCard";
 
+
 function Home() {
   const [sortBy, setSortBy] = useState("default");
-
+  
   return (
-    <main>
+    <>
       <div className="controls">
         <p id="resultsInfo" className="resultsInfo"></p>
         <div>
@@ -24,7 +25,7 @@ function Home() {
         </div>
       </div>
       <MovieCard sortBy={sortBy} />
-    </main>
+    </>
   );
 }
 

@@ -1,12 +1,12 @@
 import axios from "axios";
 import React, { useEffect, useState } from "react";
-import { useOutletContext } from "react-router";
-import imgNotFound from "../../assets/img-missing.png";
+import { Link, useOutletContext } from "react-router";
 
 function MovieCard({ sortBy }) {
   const { search } = useOutletContext();
   const [movies, setMovies] = useState([]);
   const [isLoading, setIsLoading] = useState(true);
+  const [failedPosters, setFailedPosters] = useState([]);
 
   async function getMovies() {
     setIsLoading(true);
@@ -69,24 +69,39 @@ function MovieCard({ sortBy }) {
             <p className="no-results__para">no matches for {search}</p>
           </div>
         ) : (
-          sortedMovies.map((movie) => (
-            <div key={movie.imdbID} className="movie-card">
-              <img
-                src={
-                  movie.Poster && movie.Poster !== "N/A"
-                    ? movie.Poster
-                    : imgNotFound
+          sortedMovies.map((movie) => {
+            const posterUrl =
+              movie.Poster && movie.Poster !== "N/A" ? movie.Poster : null;
+            const posterFailed =
+              posterUrl && failedPosters.includes(posterUrl);
+
+            return (
+              <div key={movie.imdbID} className="movie-card">
+                {!posterUrl || posterFailed ? (
+                  <div className="movie-card__poster-placeholder">
+                    Movie Poster Not Available
+                  </div>
+                ) : (
+                  <Link to={`/${movie.imdbID}`}>
+                  <img
+                    src={posterUrl}
+                    alt={`${movie.Title} poster`}
+                    onError={() =>
+                      setFailedPosters((current) =>
+                        current.includes(posterUrl)
+                    ? current
+                    : [...current, posterUrl],
+                  )
                 }
-                onError={(event) => {
-                  event.currentTarget.onerror = null;
-                  event.currentTarget.src = imgNotFound;
-                }}
                 className="movie-card__img"
-              />
-              <h2 className="movie-card__title">{movie.Title}</h2>
-              <p className="movie-card__year">{movie.Year}</p>
-            </div>
-          ))
+                />
+                </Link>
+                )}
+                <h2 className="movie-card__title">{movie.Title}</h2>
+                <p className="movie-card__year">{movie.Year}</p>
+              </div>
+            );
+          })
         )}
       </div>
     </div>
