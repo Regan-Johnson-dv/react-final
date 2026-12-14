@@ -1,11 +1,9 @@
-import React from 'react'
-
 function Footer() {
   return (
-        <footer>
+    <footer>
       <p>Portfolio Project @ Regan Johnson</p>
     </footer>
-  )
+  );
 }
 
-export default Footer
+export default Footer;
