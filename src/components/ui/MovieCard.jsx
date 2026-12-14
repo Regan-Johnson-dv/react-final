@@ -43,24 +43,33 @@ function MovieCard({ sortBy }) {
     <div className="movies__wrapper">
       <i className="fas fa-spinner loading--spinner"></i>
       <div className="movies-grid" id="moviesGrid">
-        {sortedMovies.map((movie) => (
-          <div key={movie.imdbID} className="movie-card">
-            <img
-              src={
-                movie.Poster && movie.Poster !== "N/A"
-                  ? movie.Poster
-                  : imgNotFound
-              }
-              onError={(event) => {
-                event.currentTarget.onerror = null;
-                event.currentTarget.src = imgNotFound;
-              }}
-              className="movie-card__img"
-            />
-            <h2 className="movie-card__title">{movie.Title}</h2>
-            <p className="movie-card__year">{movie.Year}</p>
+        {sortedMovies.length === 0 ? (
+          <div className="no-results">
+            <h2 className="no-results__title">
+              No matches found
+            </h2>
+            <p className="no-results__para">no matches for {search}</p>
           </div>
-        ))}
+        ) : (
+          sortedMovies.map((movie) => (
+            <div key={movie.imdbID} className="movie-card">
+              <img
+                src={
+                  movie.Poster && movie.Poster !== "N/A"
+                    ? movie.Poster
+                    : imgNotFound
+                }
+                onError={(event) => {
+                  event.currentTarget.onerror = null;
+                  event.currentTarget.src = imgNotFound;
+                }}
+                className="movie-card__img"
+              />
+              <h2 className="movie-card__title">{movie.Title}</h2>
+              <p className="movie-card__year">{movie.Year}</p>
+            </div>
+          ))
+        )}
       </div>
     </div>
   );
