@@ -14,7 +14,7 @@ function MovieDetails() {
 
       try {
         const { data } = await axios.get(
-          `http://www.omdbapi.com/?tt3896198&apikey=f473479b&i=${id}`,
+          `https://www.omdbapi.com/?tt3896198&apikey=f473479b&i=${id}`,
         );
         setDetails([data]);
       } finally {

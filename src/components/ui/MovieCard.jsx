@@ -13,7 +13,7 @@ function MovieCard({ sortBy }) {
 
     try {
       const { data } = await axios.get(
-        `http://www.omdbapi.com/?tt3896198&apikey=f473479b&s=${search || "spiderman"}`,
+        `https://www.omdbapi.com/?tt3896198&apikey=f473479b&s=${search || "spiderman"}`,
       );
       setMovies(data.Search || []);
     } finally {
